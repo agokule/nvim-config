@@ -1,0 +1,12 @@
+// Passed to Gradle by jdtls only (see the project's .nvim.lua); normal builds don't use it.
+// Gives the language server each Android module's Java level instead of the JDK's own.
+gradle.projectsEvaluated {
+    gradle.rootProject.allprojects { p ->
+        def android = p.extensions.findByName('android')
+        def eclipse = p.extensions.findByName('eclipse')
+        if (android != null && eclipse?.jdt != null) {
+            eclipse.jdt.sourceCompatibility = android.compileOptions.sourceCompatibility
+            eclipse.jdt.targetCompatibility = android.compileOptions.targetCompatibility
+        }
+    }
+}
