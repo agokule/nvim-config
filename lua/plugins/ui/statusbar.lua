@@ -54,12 +54,21 @@ local function wordcount()
     return vim.fn.wordcount().words
 end
 
+local function charcount()
+    local mode = vim.fn.mode()
+    if mode == "v" or mode == "V" or mode == "\22" then
+        return vim.fn.wordcount().visual_chars or 0
+    end
+    return vim.fn.wordcount().chars
+end
+
 local function section_writing()
     if not is_markdown() then return "" end
     local wc = tostring(wordcount())
     local rt = tostring(math.ceil(wordcount() / 170.0))
     local st = tostring(math.ceil(wordcount() / 100.0))
-    return " " .. wc .. " words   " .. rt .. " min  " .. st .. " min"
+    local ch = tostring(charcount())
+    return " " .. wc .. " words   " .. rt .. " min  " .. st .. " min " .. ch .. " chars"
 end
 
 -- ─── Custom sections to match lualine visual output ──────────────────────────
